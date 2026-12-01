@@ -1,0 +1,12 @@
+name = "comments"
+main = "src/index.ts"
+compatibility_date = "2023-06-11"
+workers_dev = false
+
+routes = [
+  { pattern = "comments.fullstackjam.com", custom_domain = true }
+]
+
+[vars]
+GITHUB_APP_CLIENT_ID = "Iv1.c691892e49e188d3"
+REPO = "fullstackjam/blog"
