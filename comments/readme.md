@@ -28,11 +28,12 @@ The OAuth credentials live in the 1Password **Dev** vault as
 
 ## Deployment
 
-Deployment is automated via GitHub Actions ([.github/workflows/deploy.yml](.github/workflows/deploy.yml)):
-every push to `master` runs `cloudflare/wrangler-action@v4`, which deploys the
-Worker (carrying the plaintext `[vars]`) and pushes `GITHUB_APP_CLIENT_SECRET`.
+Deployment is automated via GitHub Actions ([.github/workflows/comments.yml](../.github/workflows/comments.yml)):
+every push to `master` touching `comments/**` runs `cloudflare/wrangler-action@v4`,
+which deploys the Worker (carrying the plaintext `[vars]` and custom domain route)
+and pushes `GITHUB_APP_CLIENT_SECRET`.
 
-Required GitHub Actions secrets:
+Required GitHub Actions secrets (stored in the `comments-worker` environment):
 
 - `CLOUDFLARE_API_TOKEN` — token with *Workers Scripts: Edit*
 - `CLOUDFLARE_ACCOUNT_ID`
@@ -45,10 +46,10 @@ Required GitHub Actions secrets:
 ### Manual deploy (fallback)
 
 ```bash
+cd comments
 npm install
 npx wrangler login
 npx wrangler deploy
 ```
 
-The custom domain is configured under the Worker's **Domains** tab in the
-Cloudflare dashboard.
+The custom domain (`comments.fullstackjam.com`) is bound via `routes` in `wrangler.toml`.

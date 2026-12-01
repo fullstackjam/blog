@@ -1,9 +1,13 @@
-on: push
+on:
+  push:
+    branches: [master]
+    paths-ignore:
+      - 'comments/**'
+      - '.github/workflows/comments.yml'
 name: Build and deploy
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/master'
     steps:
       - name: checkout
         uses: actions/checkout@v5
